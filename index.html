@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สัญญาการรับสภาพหนี้</title>
+
+<link href="https://fonts.googleapis.com/css2?family=TH+Sarabun+New:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<style>
+body{
+  background:#eaeaea;
+  font-family:'TH Sarabun New',sans-serif;
+}
+#a4{
+  width:794px;
+  height:1123px;
+  background:#fff;
+  margin:20px auto;
+  padding:50px;
+  border:2px solid #000;
+  box-sizing:border-box;
+  position:relative;
+  font-size:22px;
+  line-height:1.6;
+}
+.top-right{
+  position:absolute;
+  top:20px;
+  right:30px;
+  text-align:right;
+  font-size:20px;
+}
+h1{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:30px;
+}
+.section{margin-top:15px;}
+input{
+  border:none;
+  border-bottom:1px solid #000;
+  font-size:22px;
+  width:220px;
+}
+.long{width:320px;}
+#sign{
+  width:300px;
+  height:120px;
+  border:1px solid #000;
+  touch-action:none;
+}
+.signature{margin-top:40px;}
+button{
+  display:block;
+  margin:20px auto;
+  padding:10px 30px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="a4">
+
+  <div class="top-right">
+    เลขที่สัญญา: <span id="contractNo"></span><br>
+    วันที่: <span id="date"></span>
+  </div>
+
+  <h1>สัญญาการรับสภาพหนี้</h1>
+
+  <div class="section">
+    ใช้บัตรประชาชนหรือใบขับขี่
+  </div>
+
+  <div class="section">
+    ข้าพเจ้า <input class="long"> (ผู้กู้)<br>
+    ได้ทำการยืมเงินนายธีรสิทธิ์ อุ่นวงศ์<br>
+    เป็นจำนวนเงิน <input> บาท และจะชำระเงินคืน ทั้งเงินต้นและดอกเบี้ยในวันที่ <input><br>
+    เป็นยอดรวมทั้งหมด <input> บาท
+  </div>
+
+  <div class="section">
+    เงื่อนไขการส่งยอด<br><br>
+    ส่งยอดก่อนเวลา 20:00 น.<br>
+    เกินเวลา ‧₊ ปรับ ชม.ละ 50฿<br>
+    เลื่อนวัน ‧₊ ปรับ 300฿<br>
+    ไม่อนุญาตให้ผลัด
+  </div>
+
+  <div class="section">
+    หากข้าพเจ้าไม่คืนเงินตามวันเวลาที่นัดไว้หรือคืนไม่ตรง วันที่กำหนด
+    ข้าพเจ้ายอมเสียค่าปรับวันละ 300 บาท
+    ไม่มีข้อยกเว้นทุกกรณีและข้าพเจ้าอนุญาตให้โพสเพื่อเตือนบุคคลทั่วไปโดยไม่เอาความใดใด
+  </div>
+
+  <div class="signature">
+    ลงชื่อยินยอมและรับทราบ (เซ็นด้วยนิ้ว)<br><br>
+    <canvas id="sign" width="300" height="120"></canvas><br><br>
+    ชื่อผู้กู้ <input class="long">
+  </div>
+
+  <div class="section" style="text-align:center;margin-top:20px;">
+    กดยืนยันส่งสัญญา
+  </div>
+
+</div>
+
+<button onclick="saveImage()">บันทึกรูปสัญญา</button>
+
+<script>
+// วันที่อัตโนมัติ
+const d = new Date();
+document.getElementById("date").innerText = d.toLocaleDateString('th-TH');
+
+// เลขสัญญา FF-ตัวเลข
+document.getElementById("contractNo").innerText = "FF-" + d.getTime();
+
+// ลายเซ็น
+const canvas = document.getElementById("sign");
+const ctx = canvas.getContext("2d");
+let drawing = false;
+
+canvas.addEventListener("pointerdown", e => {
+  drawing = true;
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+});
+canvas.addEventListener("pointerup", () => drawing = false);
+canvas.addEventListener("pointermove", e => {
+  if(!drawing) return;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+});
+
+// บันทึกรูป
+function saveImage(){
+  // ซ่อนเส้นกรอกชั่วคราว
+  document.querySelectorAll("input").forEach(i=>i.style.border="none");
+  canvas.style.border="none";
+
+  html2canvas(document.getElementById("a4")).then(c=>{
+    const a=document.createElement("a");
+    a.download="สัญญารับสภาพหนี้.png";
+    a.href=c.toDataURL();
+    a.click();
+
+    // คืนเส้น
+    document.querySelectorAll("input").forEach(i=>i.style.borderBottom="1px solid #000");
+    canvas.style.border="1px solid #000";
+  });
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
